@@ -1,0 +1,9 @@
+{
+  "name": "Ríša: Block Adventure 3D v2.4",
+  "short_name": "Ríša 3D",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#82c9ef",
+  "theme_color": "#5da8e6",
+  "description": "3D voxelová hra s vedenou stavbou, hlasovými dialogy a opraveným návratem hudby."
+}

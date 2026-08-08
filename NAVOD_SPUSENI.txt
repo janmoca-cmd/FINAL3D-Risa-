@@ -1,0 +1,25 @@
+RÍŠA BLOCK ADVENTURE 3D v2.4
+
+SPUŠTĚNÍ:
+1. Rozbal ZIP.
+2. Dvakrát klikni na START_HRU.bat.
+3. Nech černé okno otevřené.
+4. V prohlížeči dej TEST HLASŮ nebo rovnou HRÁT 3D.
+
+HUDBA:
+- po kliknutí na HRÁT nejdřív krátce zazní Ricardo Na Pláži
+- při důležité mluvené hlášce hudba úplně ztichne
+- po domluvení se sama vrátí
+- 🔊 / 🔇 vypne nebo zapne zvuk
+
+SKOK:
+- jednou mezerník / tlačítko = běžný skok
+- dvakrát rychle = vyšší skok
+- mechanika funguje, ale hra už skok nijak nekomentuje
+
+DOMEČEK:
+1) 9 kamenů základ
+2) 7 dřev spodní stěny
+3) 8 dřev horní stěny
+4) 9 hlín střecha
+Sleduj vždy jednu žlutou kostku.

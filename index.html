@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="cs" data-game-status="booting">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#5da8e6">
+  <meta name="description" content="Ríša: Block Adventure 3D – voxelová dobrodružná hra se sbíráním materiálu a stavbou domečku.">
+  <title>Ríša: Block Adventure 3D</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="gameRoot" aria-label="Ríša Block Adventure 3D"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <strong>RÍŠA 3D <small>v2.4</small></strong>
+      <span>BLOCK ADVENTURE</span>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span>❤️ <b id="hearts">3</b></span>
+      <span class="wood">🪵 <b id="woodCount">0</b></span>
+      <span class="stone">🪨 <b id="stoneCount">0</b></span>
+      <span class="dirt">🟫 <b id="dirtCount">0</b></span>
+      <button id="musicBtn" class="icon-btn" type="button" aria-label="Zapnout nebo vypnout hudbu" aria-pressed="true">🔊</button>
+    </div>
+  </header>
+
+  <section class="mission" aria-live="polite">
+    <div class="eyebrow">AKTUÁLNÍ MISE</div>
+    <div id="missionText">Najdi Krtečka a nauč se těžit.</div>
+    <div class="progress"><div id="missionProgress"></div></div>
+  </section>
+
+  <div id="crosshair" class="crosshair" aria-hidden="true">
+    <i></i><i></i>
+  </div>
+
+  <div id="targetHint" class="target-hint hidden" aria-live="polite"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <div class="build-goal">
+    🏠 Domeček <strong id="buildCount">0</strong>/<strong id="buildGoal">33</strong>
+  </div>
+
+  <aside id="buildGuide" class="build-guide hidden" aria-live="polite">
+    <div class="eyebrow">STAVEBNÍ REŽIM</div>
+    <div id="buildStageTitle" class="build-stage-title">1/4 Kamenný základ</div>
+    <div id="buildStageText" class="build-stage-text">Postav 9 kamenů jako pevný základ.</div>
+    <div class="build-stage-meter"><div id="buildStageProgress"></div></div>
+    <div id="buildStageCount" class="build-stage-count">0 / 9</div>
+    <div class="build-help">🟨 Žlutá kostka = další blok<br>🧱 F / STAVĚT = položit blok</div>
+  </aside>
+
+  <div id="inventory" class="inventory" aria-label="Výběr stavebního materiálu">
+    <button class="slot selected" type="button" data-material="wood" title="Dřevo – klávesa 1"><span>🪵</span><b>DŘEVO</b><small id="woodSlot">0</small></button>
+    <button class="slot" type="button" data-material="stone" title="Kámen – klávesa 2"><span>🪨</span><b>KÁMEN</b><small id="stoneSlot">0</small></button>
+    <button class="slot" type="button" data-material="dirt" title="Hlína – klávesa 3"><span>🟫</span><b>HLÍNA</b><small id="dirtSlot">0</small></button>
+  </div>
+
+  <div class="desktop-help">
+    <b>WASD / šipky</b> pohyb · <b>mezerník</b> skok · <b>2× mezerník</b> vyšší skok ·
+    <b>myší táhni</b> kameru · <b>E</b> těžit · <b>F</b> stavět · <b>1–3</b> materiál
+  </div>
+
+  <div id="mobileMove" class="mobile-move" aria-label="Pohyb">
+    <button type="button" data-move="forward" aria-label="Dopředu">▲</button>
+    <button type="button" data-move="left" aria-label="Doleva">◀</button>
+    <button type="button" data-move="back" aria-label="Dozadu">▼</button>
+    <button type="button" data-move="right" aria-label="Doprava">▶</button>
+  </div>
+
+  <div id="mobileActions" class="mobile-actions" aria-label="Akce">
+    <button id="jumpBtn" class="jump" type="button" aria-label="Skok, dvakrát rychle pro vyšší skok">⬆<small>×2</small></button>
+    <button id="mineBtn" type="button" aria-label="Těžit">⛏️<small>TĚŽIT</small></button>
+    <button id="buildBtn" type="button" aria-label="Postavit blok">🧱<small>STAVĚT</small></button>
+  </div>
+
+  <div id="startOverlay" class="overlay">
+    <div class="panel start-panel">
+      <img src="assets/risa.png" alt="Ríša ve voxelovém stylu" class="hero-image">
+      <div>
+        <div class="eyebrow big">NOVÁ 3D VÝPRAVA</div>
+        <h1>Ríša si postaví vlastní domeček</h1>
+        <p>Krteček našel perfektní místo, ale Slizouni roznesli stavební materiál po celém blokovém světě. Ríša musí vytěžit <strong>dřevo, kámen a hlínu</strong>, dojít za Jirichu a podle svítícího plánu postavit vlastní domeček.</p>
+        <p>Jirkochu samozřejmě tvrdí, že správný dům musí mít pořádný kamenný základ. 😄</p>
+        <div class="start-actions">
+          <button id="startBtn" class="primary" type="button" disabled>NAČÍTÁM 3D…</button>
+          <button id="voiceTestBtn" class="secondary voice-test-btn" type="button" disabled>🎙️ TEST HLASŮ</button>
+        </div>
+        <p id="loadStatus" class="small">Připravuji voxelový svět…</p>
+        <p id="voiceStatus" class="small voice-status">🎙️ Hledám přirozený český hlas…</p>
+        <div class="start-tips">
+          <span>⛏️ Těž suroviny</span>
+          <span>👾 Přeskoč Slizouny</span>
+          <span>🏠 Postav dům ve 4 krocích</span>
+          <span>🎵 Ricardo Na Pláži</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="chapterOverlay" class="chapter hidden" aria-live="polite">
+    <div id="chapterTitle"></div>
+    <p id="chapterText"></p>
+  </div>
+
+  <div id="winOverlay" class="overlay hidden">
+    <div class="panel win-panel">
+      <img src="assets/trophy.png" alt="Ríšův diamantový pohár" class="trophy">
+      <div class="eyebrow big">MISE SPLNĚNA</div>
+      <h2>RÍŠŮV DOMEČEK STOJÍ! 🏠🏆</h2>
+      <p id="winText">Krteček má kde bydlet, Jirichu schvaluje stavbu a Jirkochu přiděluje +100 rodinného respektu.</p>
+      <div class="win-actions">
+        <button id="continueBtn" class="primary" type="button">POKRAČOVAT VE STAVĚNÍ</button>
+        <button id="resetBtn" class="secondary" type="button">NOVÁ HRA</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="errorOverlay" class="overlay hidden">
+    <div class="panel error-panel">
+      <h2>3D svět se nenačetl</h2>
+      <p id="errorText">Zkus stránku obnovit. Pro 3D verzi musí prohlížeč podporovat WebGL.</p>
+      <button id="reloadBtn" class="primary" type="button">NAČÍST ZNOVU</button>
+    </div>
+  </div>
+
+  <audio id="musicTrack" src="assets/ricardo_na_plazi.mp3" preload="auto" loop playsinline></audio>
+</div>
+
+<script>
+(() => {
+  const overlay = document.getElementById('errorOverlay');
+  const text = document.getElementById('errorText');
+  const title = overlay ? overlay.querySelector('h2') : null;
+  const button = document.getElementById('reloadBtn');
+
+  // ES modules and parts of WebGL projects are intentionally restricted when
+  // an HTML file is opened directly through file://. Give a precise instruction
+  // instead of waiting for a misleading engine timeout.
+  if (location.protocol === 'file:') {
+    document.documentElement.dataset.gameStatus = 'needs-local-server';
+    if (title) title.textContent = 'Spusť hru přes START_HRU.bat';
+    if (text) text.innerHTML = 'Chrome otevřel hru jako <b>lokální soubor (file://)</b>. 3D verze potřebuje lokální webserver. Zavři tuto záložku a ve stejné složce dvakrát klikni na <b>START_HRU.bat</b>. Nic se neinstaluje.';
+    if (button) {
+      button.textContent = 'ZOBRAZIT NÁVOD';
+      button.addEventListener('click', () => {
+        if (text) text.innerHTML = '<b>1.</b> Zavři tuto záložku.<br><b>2.</b> Otevři složku s hrou.<br><b>3.</b> Dvakrát klikni na <b>START_HRU.bat</b>.<br><b>4.</b> Nech černé okno otevřené během hraní. Chrome se otevře automaticky.';
+      }, { once: true });
+    }
+    if (overlay) overlay.classList.remove('hidden');
+    return;
+  }
+
+  window.__RISA3D_BOOT_TIMER = setTimeout(() => {
+    if (!window.__RISA3D_READY) {
+      if (text) text.textContent = '3D engine se nenačetl. Zkontroluj internetové připojení a zkus stránku obnovit.';
+      if (overlay) overlay.classList.remove('hidden');
+    }
+  }, 15000);
+
+  const moduleScript = document.createElement('script');
+  moduleScript.type = 'module';
+  moduleScript.src = 'game3d.js?v=2.4';
+  moduleScript.addEventListener('error', () => {
+    clearTimeout(window.__RISA3D_BOOT_TIMER);
+    if (text) text.textContent = 'Nepodařilo se načíst herní JavaScript. Pokud hru spouštíš z PC, použij START_HRU.bat.';
+    if (overlay) overlay.classList.remove('hidden');
+  });
+  document.body.appendChild(moduleScript);
+})();
+</script>
+</body>
+</html>
